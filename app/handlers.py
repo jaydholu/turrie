@@ -111,6 +111,7 @@ async def handle_movie_click(update: Update, context: ContextTypes.DEFAULT_TYPE)
         region = context.user_data.get("region", "IN")
         providers = get_movie_providers(movie_id, region=region)
         trailer_url = get_movie_trailer(movie_id)
+        streaming_url = f"https://www.vidking.net/embed/movie/{movie_id}"
 
         text = (
             f"🎬 *{details['title']}* ({details['year']})\n"
@@ -144,6 +145,9 @@ async def handle_movie_click(update: Update, context: ContextTypes.DEFAULT_TYPE)
         buttons = []
         if trailer_url:
             buttons.append([InlineKeyboardButton("🎞 Watch Trailer", url=trailer_url)])
+
+        if streaming_url:
+            buttons.append([InlineKeyboardButton("🎬 Stream Free Online", url=streaming_url)])
 
         reply_markup = InlineKeyboardMarkup(buttons) if buttons else None
 

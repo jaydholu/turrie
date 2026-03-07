@@ -1,11 +1,13 @@
 import os
 import logging
 import requests
+from dotenv import load_dotenv
 
 
 logger = logging.getLogger(__name__)
+load_dotenv(".env")
 
-TMDB_API_KEY = os.getenv('TMDB_API_KEY')
+TMDB_API_KEY = os.getenv('TMDB_API_KEY', None)
 BASE_URL = os.getenv('BASE_URL', 'https://api.themoviedb.org/3')
 IMAGE_URL = os.getenv('IMAGE_URL', 'https://image.tmdb.org/t/p/w500')
 
@@ -19,6 +21,7 @@ def search_movies(query: str, page: int = 1, limit: int = 10):
 
     Args:
         query: Movie title to search for
+        page: Page number
         limit: Maximum number of results to return
 
     Returns:
